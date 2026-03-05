@@ -462,6 +462,8 @@
             const loading = document.getElementById('loading');
             const results = document.getElementById('results');
             const analyzeBtn = document.getElementById('analyzeBtn');
+            const fileSize = document.getElementById('fileSize');
+            const fileInfo = document.getElementById('fileInfo');
             
             uploadBtn.addEventListener('click', function() {
                 fileInput.click();
@@ -599,4 +601,5 @@
         });
     </script>
 </body>
+
 </html>
