@@ -31,7 +31,7 @@ if ($file['size'] > $maxFileSize) {
 // Kuhaon ang impormasyon parte sa file
 $fileName = basename($file['name']);
 $fileSize = formatFileSize($file['size']);
-$fileType = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
+$fileType = strtolower(pathinfo($fileName, FILEINFO_EXTENSION));
 $tempFilePath = $file['tmp_name'];
 
 // Maghimo sang isa ka unique nga ngalan para indi ma-overwrite
@@ -75,7 +75,7 @@ function scanFileForMalware($filePath) {
     $extension = strtolower(pathinfo($filePath, PATHINFO_EXTENSION));
     
     // Simple nga check para sa executable nga mga file
-    $executableExtensions = ['exe', 'dll', 'bat', 'cmd', 'js', 'vbs', 'ps1', 'jar'];
+    $executableExtensions = ['exe', 'dll', 'bat', 'cmd', 'js', 'vbs', 'ps1', 'jar', 'dos', 'txt', 'rsrc', 'rdata', 'reloc'];
     
     // Kilala nga mga pattern
     $maliciousPatterns = [
@@ -146,4 +146,5 @@ function scanFileForMalware($filePath) {
         'details' => $details
     ];
 }
+
 ?>
